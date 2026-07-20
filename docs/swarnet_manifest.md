@@ -2,402 +2,402 @@
 
 ## Synthetic Wide Aperture Radio NETwork
 
-*Распределённый радиотелескоп планетарного масштаба, построенный руками волонтёров*
+*A planetary-scale distributed radio telescope, built by volunteers*
 
 ---
 
-### Проблема
+### The Problem
 
-Радиоастрономия — одна из самых информативных областей науки. Радиоволны несут информацию о структуре галактик, пульсарах, солнечной активности, тёмной материи. Но профессиональные радиотелескопы — это миллиарды долларов, годы строительства и доступ для единиц.
+Radio astronomy is one of the most information-rich fields of science. Radio waves carry information about the structure of galaxies, pulsars, solar activity, dark matter. But professional radio telescopes cost billions of dollars, take years to build, and are accessible to only a handful of people.
 
-Любители отрезаны от реальной науки. Им остаётся наблюдать, но не участвовать.
-
----
-
-### Идея
-
-Один радиоузел за $200-300 — это шум. Тысяча таких узлов, синхронизированных и скоррелированных — это телескоп размером с планету.
-
-SWARNET — распределённая сеть любительских радиоузлов, которая через интерферометрию создаёт синтетическую апертуру планетарного масштаба. Каждый узел автономен и не знает о других. Апертура, широкая полоса наблюдений и вычислительная мощность возникают эмерджентно — как коллективное зрение и интеллект роя.
-
-Чем выше плотность узлов — тем точнее синхронизация. Чем шире география — тем выше разрешение. Чем больше узлов с разными частотами — тем шире суммарная полоса наблюдений. Система улучшается сама по себе просто от роста.
+Amateurs are locked out of real science. All that's left to them is watching — not participating.
 
 ---
 
-### Два измерения проекта
+### The Idea
 
-SWARNET — не только технологический проект. Это одновременно социальный эксперимент.
+A single radio node at $200-300 is just noise. A thousand such nodes, synchronized and correlated, is a telescope the size of a planet.
 
-**Технологическое измерение** — распределённый радиотелескоп планетарного масштаба из дешёвых любительских узлов.
+SWARNET is a distributed network of amateur radio nodes that uses interferometry to create a synthetic aperture at planetary scale. Each node is autonomous and unaware of the others. Aperture, wide observation bandwidth, and computing power arise emergently — like the collective vision and intelligence of a swarm.
 
-**Социальное измерение** — проверка гипотезы: можно ли построить самоуправляемое научное сообщество где качество решений определяется реальным вкладом а не деньгами, статусом или громкостью голоса.
-
-Радиоастрономия — идеальный полигон. Результат объективно измерим. Нет политики и идеологии. Небо одинаково для всех. Если получится — доказательство модели которую можно применить шире.
+The higher the node density, the more precise the synchronization. The wider the geography, the higher the resolution. The more nodes with different frequencies, the wider the combined observation bandwidth. The system improves itself simply by growing.
 
 ---
 
-### Как это работает
+### Two Dimensions of the Project
 
-#### Три типа узлов
+SWARNET is not just a technology project. It is simultaneously a social experiment.
 
-**Antenna Node** — тарелка 1-3м, SDR-приёмник, одноплатный компьютер, GPS-осциллятор, UWB/LoRa SX1280 модуль. Собирает сигнал в своём частотном диапазоне, пишет данные с точными временными метками, синхронизируется с соседями. Не знает что именно наблюдает — просто пишет свой кусочек спектра который становится наукой на уровне роя.
+**Technological dimension** — a planetary-scale distributed radio telescope built from cheap amateur nodes.
 
-**Compute Node** — обычный компьютер или сервер. Не собирает сигнал — принимает данные от antenna нод и коррелирует их. Можно поставить в квартире, датацентре, университете. Геймер с мощной видеокартой — идеальная compute нода.
+**Social dimension** — testing a hypothesis: can a self-governed scientific community be built where the quality of decisions is determined by real contribution rather than money, status, or the loudness of one's voice.
 
-**Hybrid Node** — antenna + compute в одном. Для продвинутых участников.
-
-Нет места для тарелки — участвуй вычислениями. Нет мощного компьютера — участвуй антенной. Оба вклада равноценны для сети.
+Radio astronomy is an ideal proving ground. The result is objectively measurable. There is no politics or ideology. The sky is the same for everyone. If it works, it's proof of a model that can be applied more broadly.
 
 ---
 
-#### Спектральное покрытие — эмерджентная широкая полоса
+### How It Works
 
-Профессиональные VLBI системы требуют гигабитных каналов потому что каждая станция пишет широкую полосу — сотни МГц или даже ГГц. Event Horizon Telescope передавал данные физически на жёстких дисках самолётами — интернета не хватало.
+#### Three Node Types
 
-SWARNET решает это иначе. Каждый узел пишет узкую полосу — 1-2МГц, это ~2МБ/с, обычный домашний интернет справляется. Но разные узлы настроены на разные частоты. Тысяча узлов с разными настройками покрывают гигагерцы суммарно.
+**Antenna Node** — a 1-3m dish, SDR receiver, single-board computer, GPS-disciplined oscillator, UWB/LoRa SX1280 module. Collects signal in its own frequency range, writes data with precise timestamps, synchronizes with neighbors. It doesn't know what it's observing — it just writes its slice of spectrum, which becomes science at the swarm level.
 
-Широкая полоса наблюдений возникает не из дорогого железа а из координации роя — как апертура, только в частотном домене.
+**Compute Node** — an ordinary computer or server. Doesn't collect signal — receives data from antenna nodes and correlates it. Can be set up in an apartment, a data center, a university. A gamer with a powerful GPU is an ideal compute node.
 
-Корреляция выполняется потоково — данные обрабатываются на лету небольшими кусками, результаты передаются немедленно. Сырые данные не гоняются через всю сеть. Надёжность обеспечивается избыточностью — один кластер выпал, остальные девять работают.
+**Hybrid Node** — antenna + compute in one. For advanced participants.
 
-**Карта дефицита двумерная:**
-
-- Географический дефицит — где не хватает узлов
-- Спектральный дефицит — какие частоты не покрыты
-
-Система сигнализирует не только где поставить узел но и на какую частоту его настроить. Вес узла закрывающего спектральную дыру — выше. Дешёвый узкополосный SDR за $30 — полноценный участник сети.
+No room for a dish — contribute compute. No powerful computer — contribute an antenna. Both contributions are equally valuable to the network.
 
 ---
 
-#### Синхронизация — трёхуровневая
+#### Spectral Coverage — Emergent Wide Bandwidth
 
-Точность времени — ключевой параметр для интерферометрии. SWARNET решает её без дорогих атомных часов:
+Professional VLBI systems require gigabit links because each station records a wide band — hundreds of MHz or even GHz. The Event Horizon Telescope physically shipped data on hard drives by plane — the internet wasn't fast enough.
 
-**GPS (~100нс)** — глобальная временная шкала. Каждый узел на планете привязан к одному источнику времени независимо. Убирает систематические ошибки между кластерами. База Сербия — США работает без дополнительной синхронизации между ними.
+SWARNET solves this differently. Each node records a narrow band — 1-2MHz, about 2MB/s, which ordinary home internet handles fine. But different nodes are tuned to different frequencies. A thousand nodes with different settings cover gigahertz combined.
 
-**UWB DW1000/DW3000 (~0.14-3нс)** — локальная синхронизация между соседями на расстоянии до 300м. Точность на два порядка лучше GPS. Для плотных городских кластеров.
+Wide observation bandwidth arises not from expensive hardware but from swarm coordination — an aperture, only in the frequency domain.
 
-**LoRa SX1280 (~3нс, до нескольких км)** — локальная синхронизация на большие расстояния. Тот же Semtech что и Meshtastic — потенциальная совместимость в будущем.
+Correlation runs as a stream — data is processed on the fly in small chunks, and results are transmitted immediately. Raw data is never routed across the whole network. Reliability comes from redundancy — if one cluster drops out, the other nine keep working.
 
-Остаточные ошибки синхронизации компенсируются калибровкой на известных точечных источниках (квазары, пульсары) и усреднением по длинным интервалам наблюдений.
+**Coverage-gap map is two-dimensional:**
+
+- Geographic gap — where nodes are missing
+- Spectral gap — which frequencies aren't covered
+
+The system signals not only where to place a node but also what frequency to tune it to. A node closing a spectral gap carries higher weight. A cheap $30 narrowband SDR is a full-fledged network participant.
 
 ---
 
-#### Передача данных
+#### Synchronization — Three Tiers
+
+Timing precision is the key parameter for interferometry. SWARNET solves it without expensive atomic clocks:
+
+**GPS (~100ns)** — a global time scale. Every node on the planet is tied to a single time source independently. Removes systematic errors between clusters. A Serbia–US baseline works without any additional synchronization between them.
+
+**UWB DW1000/DW3000 (~0.14-3ns)** — local synchronization between neighbors up to 300m apart. Two orders of magnitude more precise than GPS. For dense urban clusters.
+
+**LoRa SX1280 (~3ns, up to several km)** — local synchronization over longer distances. The same Semtech chip used by Meshtastic — potential compatibility in the future.
+
+Residual synchronization errors are compensated by calibration against known point sources (quasars, pulsars) and averaging over long observation intervals.
+
+---
+
+#### Data Transfer
 
 ```
-Antenna Node  →  сырые данные (2МБ/с)  →  Compute Node
-Compute Node  →  visibility (результаты корреляции)  →  SwarDrift
-SwarDrift     →  content-addressable хранилище  →  глобальный пул
-Метаданные    →  SwarMesh (LoRa/UWB)   →  без интернета
+Antenna Node  →  raw data (2MB/s)  →  Compute Node
+Compute Node  →  visibility (correlation results)  →  SwarDrift
+SwarDrift     →  content-addressable storage  →  global pool
+Metadata      →  SwarMesh (LoRa/UWB)   →  no internet required
 ```
 
-Сырые данные не передаются через всю сеть — только между antenna и ближайшей compute нодой. Результаты корреляции (visibility) на порядки меньше сырых данных.
+Raw data is never carried across the whole network — only between an antenna node and its nearest compute node. Correlation results (visibility) are orders of magnitude smaller than raw data.
 
-**Экономия хранилища:**
+**Storage savings:**
 
-| | Объём |
+| | Volume |
 | --- | --- |
-| Сырые данные 1000 узлов | ~7ТБ/час |
-| Visibility (200 каналов) | ~600ГБ/час |
-| После дедупликации | существенно меньше |
+| Raw data, 1000 nodes | ~7TB/hour |
+| Visibility (200 channels) | ~600GB/hour |
+| After deduplication | substantially less |
 
-Дедупликация встроена в протокол — если visibility совпадает с уже сохранённой, хранится только хеш и дельта. Стационарные источники которые наблюдаются повторно занимают минимум места. Переменные источники и транзиенты — самые ценные научно — хранятся полностью.
-
----
-
-#### Корреляция и база данных visibility
-
-**Базовая линия — атомарная единица вычисления.**
-
-Visibility для каждой пары узлов вычисляется один раз и кэшируется с криптографическим хешем. Повторные наблюдения той же пары на то же небо берут результат из кэша.
-
-Из кэшированных visibility можно строить разные изображения комбинируя разные подмножества баз — одни и те же сырые данные дают разные научные результаты без повторных вычислений.
-
-**Граф visibility** — content-addressable хранилище где каждая запись содержит:
-
-- Хеш пары узлов + временной интервал
-- Результат корреляции (visibility)
-- Криптографическую подпись обоих узлов
-- Ссылки на closure phase треугольники для верификации
-
-**Масштабирование точности** — трейдоф между точностью и временем. Больше баз в наблюдении — выше точность, больше времени. Меньше баз — быстрее результат, ниже точность. Управляется динамически в зависимости от научной задачи.
-
-**Параллельные наблюдения** — разные рои используют разные подмножества баз одновременно. Ресурсы распределяются динамически между наблюдениями.
+Deduplication is built into the protocol — if a visibility value matches one already stored, only the hash and delta are kept. Stationary sources observed repeatedly take up minimal space. Variable sources and transients — the most scientifically valuable — are stored in full.
 
 ---
 
-#### Самоверификация — встроенная в протокол
+#### Correlation and the Visibility Database
 
-SWARNET верифицирует свои данные без внешнего эталона.
+**Baseline is the atomic unit of computation.**
 
-**Метод 1 — случайная выборка баз:**
-Каждое наблюдение автоматически считается на двух независимых случайных подмножествах базовых линий. Каждое подмножество строит своё изображение независимо. Степень совпадения — количественная метрика качества данных. Публикуется вместе с результатами.
+Visibility for each pair of nodes is computed once and cached with a cryptographic hash. Repeated observations of the same pair on the same patch of sky pull the result from cache.
 
-**Метод 2 — closure phase:**
-Алгоритм специально конструирует наблюдательную стратегию так чтобы базовые линии образовывали замкнутые треугольники ABC. Сумма фаз по замкнутому треугольнику должна быть равна нулю:
+Different images can be built from cached visibilities by combining different subsets of baselines — the same raw data yields different scientific results without recomputation.
+
+**Visibility graph** — a content-addressable store where each record contains:
+
+- Hash of the node pair + time interval
+- Correlation result (visibility)
+- Cryptographic signatures of both nodes
+- References to closure-phase triangles for verification
+
+**Precision scaling** — a tradeoff between accuracy and time. More baselines in an observation means higher precision but more time. Fewer baselines means a faster result but lower precision. Managed dynamically depending on the scientific task.
+
+**Parallel observations** — different swarms use different subsets of baselines simultaneously. Resources are allocated dynamically across observations.
+
+---
+
+#### Self-Verification — Built Into the Protocol
+
+SWARNET verifies its own data without an external reference.
+
+**Method 1 — random baseline subsampling:**
+Every observation is automatically computed on two independent random subsets of baselines. Each subset builds its own image independently. The degree of agreement is a quantitative data-quality metric, published alongside the results.
+
+**Method 2 — closure phase:**
+The algorithm specifically constructs the observing strategy so that baselines form closed triangles ABC. The sum of phases around a closed triangle must equal zero:
 
 ```
 φ_AB + φ_BC + φ_CA = 0
 ```
 
-Отклонение от нуля — сигнал об ошибке с локализацией проблемного плеча. Верификация становится непрерывным свойством сети а не разовой проверкой.
+A deviation from zero signals an error, localized to the faulty leg of the triangle. Verification becomes a continuous property of the network rather than a one-off check.
 
-Это решает главный скептицизм академического сообщества — "как вы знаете что это не артефакт". Два независимых подроя дали одинаковый результат с вероятностью X — язык который академики понимают и уважают.
+This addresses the main skepticism from the academic community — "how do you know this isn't an artifact." Two independent sub-swarms produced the same result with probability X — a language academics understand and respect.
 
-Профессиональные телескопы используют closure phase постфактум как инструмент калибровки. SWARNET встраивает его в протокол как непрерывную самоверификацию. Это архитектурное преимущество которого нет у профессиональных систем.
+Professional telescopes use closure phase after the fact as a calibration tool. SWARNET builds it into the protocol as continuous self-verification. This is an architectural advantage that professional systems don't have.
 
 ---
 
-### Архитектура — эволюционирующая экосистема
+### Architecture — an Evolving Ecosystem
 
-SWARNET не просто сеть — это живая система с эволюционной динамикой на каждом уровне.
+SWARNET isn't just a network — it's a living system with evolutionary dynamics at every level.
 
-#### Три уровня абстракции
+#### Three Levels of Abstraction
 
-**Уровень железа — рой**
-Отдельный узел ничего не знает о глобальной картине. Пишет свой кусочек спектра с временной меткой, синхронизируется с соседями, отдаёт данные ближайшей compute ноде. Синтетическая апертура и широкая полоса возникают эмерджентно — как коллективное зрение из тысяч слепых датчиков.
+**Hardware level — the swarm**
+An individual node knows nothing about the global picture. It writes its slice of spectrum with a timestamp, synchronizes with its neighbors, and hands data to the nearest compute node. Synthetic aperture and wide bandwidth arise emergently — like collective vision from thousands of blind sensors.
 
-**Уровень роёв — организмы**
-Узлы динамически объединяются в рои — подсети работающие по одной научной цели. Один узел может входить в несколько роёв одновременно. Сеть параллельно работает по множеству целей. Рои конкурируют за узлы как за ограниченный ресурс.
+**Swarm level — organisms**
+Nodes dynamically form swarms — subnets working toward a single scientific goal. A single node can belong to several swarms at once. The network works toward many goals in parallel. Swarms compete for nodes as a limited resource.
 
-**Уровень экосистемы — эволюция**
-Рои эволюционируют. Успешный рой притягивает больше узлов. Неэффективный вымирает. Никто не управляет этим процессом централизованно.
+**Ecosystem level — evolution**
+Swarms evolve. A successful swarm attracts more nodes. An inefficient one dies out. No one manages this process centrally.
 
-| Эволюция | SWARNET |
+| Evolution | SWARNET |
 | --- | --- |
-| Популяция | Рои |
-| Приспособленность | Научный результат |
-| Отбор | Узлы перетекают в успешные рои |
-| Мутация | Новые цели, новые конфигурации |
-| Наследование | Успешные параметры наблюдений копируются |
+| Population | Swarms |
+| Fitness | Scientific result |
+| Selection | Nodes flow toward successful swarms |
+| Mutation | New goals, new configurations |
+| Inheritance | Successful observation parameters get copied |
 
-Fitness function задаётся сообществом через весовую демократию. Система оптимизируется под коллективные научные приоритеты — не под интересы комитета или спонсора.
-
----
-
-### Управление — весовая демократия
-
-SWARNET управляется сообществом через систему взвешенного голосования. Влияние участника определяется его реальным вкладом.
-
-**Вес Antenna Node:**
-
-- Качество сигнала — SNR, шумовая температура, стабильность
-- География — уникальность позиции, географический дефицит покрытия
-- Спектр — закрытые частотные дыры в дефицитных диапазонах
-- Аптайм — долгосрочная надёжность
-- Апгрейды — активные инвестиции в улучшение железа
-
-**Вес Compute Node:**
-
-- Вычислительная мощность
-- Аптайм
-- Качество корреляций
-
-**Ретроспективный вес:**
-Если предложенная или поддержанная цель принесла научный результат — участник получает прирост веса. Предложивший цель получает больше, поддержавшие — меньше. Система естественно отбирает людей с долгосрочным мышлением и реальным научным чутьём.
-
-**Затухание веса** — старые заслуги постепенно обесцениваются. Система остаётся открытой для новых участников.
-
-**Вес даёт влияние исключительно внутри проекта.** Это не деньги и не внешний статус. Естественный фильтр — система привлекает только тех кому важна наука.
-
-**Вес фаундеров** — высокий на старте, убывает экспоненциально. Период полураспада ~18 месяцев. Через 5 лет ~10% от начального. Система не помнит кто основал — только что ты сделал в последнее время.
+The fitness function is set by the community through weighted democracy. The system optimizes for collective scientific priorities — not for the interests of a committee or a sponsor.
 
 ---
 
-### SWARNET vs профессиональные телескопы
+### Governance — Weighted Democracy
 
-Стандартный вопрос: может ли сеть любительских тарелок за $300 конкурировать с телескопом за миллиард?
+SWARNET is governed by its community through a weighted voting system. A participant's influence is determined by their real contribution.
 
-Ответ: не конкурировать — дополнять. И в некоторых задачах — превосходить.
+**Antenna Node weight:**
 
-#### Где SWARNET выигрывает
+- Signal quality — SNR, noise temperature, stability
+- Geography — uniqueness of position, geographic coverage gap
+- Spectrum — closed spectral gaps in undercovered ranges
+- Uptime — long-term reliability
+- Upgrades — active investment in hardware improvements
 
-**Угловое разрешение** — определяется базой между крайними узлами. База планетарного масштаба даёт разрешение лучше любого одиночного телескопа в мире. Физика на стороне роя.
+**Compute Node weight:**
 
-**Непрерывный мониторинг всего неба** — ни один профессиональный телескоп не может смотреть везде одновременно. Время наблюдений распределяется между сотнями научных групп, очереди на годы вперёд. SWARNET смотрит на всё небо 24/7 без очередей и комитетов.
+- Computing power
+- Uptime
+- Correlation quality
 
-**Спектральное покрытие** — рой одновременно покрывает диапазоны которые профессиональным системам недоступны параллельно.
+**Retrospective weight:**
+If a proposed or supported target produced a scientific result, the participant gains weight. The one who proposed the target gains more; supporters gain less. The system naturally selects for people with long-term thinking and real scientific judgment.
 
-**Надёжность** — рой не ломается целиком. Один кластер выпал — девять работают. Надёжность возникает эмерджентно из количества, не из качества отдельного узла. Тысяча дешёвых ненадёжных узлов надёжнее одного дорогого идеального.
+**Weight decay** — old merits gradually lose value. The system stays open to new participants.
 
-**Гибкость** — мгновенная переориентация всей сети на новую цель. Гамма-всплеск, солнечная вспышка, неожиданный транзиент — рой реагирует немедленно.
+**Weight grants influence exclusively within the project.** It is neither money nor external status. A natural filter — the system attracts only those who care about the science.
 
-**Встроенная самоверификация** — каждое наблюдение автоматически верифицируется двумя независимыми подмножествами базовых линий и closure phase треугольниками. Профессиональные телескопы не имеют такого механизма встроенного в протокол.
-
-**Стоимость** — планетарный радиотелескоп за стоимость подержанного автомобиля на участника.
-
-#### Где профессиональные телескопы выигрывают
-
-**Чувствительность одиночного узла** — 500-метровая тарелка FAST собирает сигнал который тысяча двухметровых тарелок не вытянет суммарно. Физика апертуры неумолима для слабых точечных источников.
-
-**Высокие частоты** — миллиметровый и субмиллиметровый диапазон требует профессионального железа, криогенных усилителей и идеальных атмосферных условий.
-
-**Глубокие точечные наблюдения** — когда нужно смотреть очень долго в одну точку на пределе чувствительности — профессиональный телескоп незаменим.
-
-#### Вывод
-
-SWARNET и профессиональные телескопы — не конкуренты а партнёры. Профессиональный телескоп смотрит глубоко в одну точку. SWARNET смотрит широко на всё небо одновременно.
-
-SWARNET находит интересные объекты и события — профессиональные телескопы изучают их детально. Это естественное разделение труда которое усиливает обоих.
+**Founders' weight** — high at the start, decays exponentially. Half-life ~18 months. After 5 years, ~10% of the initial value. The system doesn't remember who founded it — only what you've done recently.
 
 ---
 
-### Защита от захвата
+### SWARNET vs. Professional Telescopes
 
-**Вес привязан к физическому вкладу** — нельзя купить без реального железа.
+The standard question: can a network of $300 amateur dishes compete with a billion-dollar telescope?
 
-**Кэп на вес одного участника** — не более X% от суммарного веса сети.
+Answer: not compete — complement. And in some tasks, outperform.
 
-**Географическая диверсификация** — узлы в одном регионе имеют убывающую маргинальную ценность.
+#### Where SWARNET Wins
 
-**Смена владельца обнуляет историю** — купленный аккаунт получает железо без репутации.
+**Angular resolution** — determined by the baseline between the farthest nodes. A planetary-scale baseline gives resolution better than any single telescope in the world. Physics is on the swarm's side.
 
-**Временной барьер** — вес накапливается медленно, быстрый захват невозможен.
+**Continuous whole-sky monitoring** — no professional telescope can look everywhere at once. Observing time is divided among hundreds of research groups, with queues years long. SWARNET watches the whole sky 24/7, with no queues and no committees.
 
-**Closure phase верификация** — фиктивные узлы выявляются через несоответствие в корреляциях.
+**Spectral coverage** — the swarm simultaneously covers ranges that are unavailable to professional systems in parallel.
 
----
+**Reliability** — the swarm doesn't fail as a whole. One cluster drops out, nine keep working. Reliability arises emergently from quantity, not from the quality of any single node. A thousand cheap, unreliable nodes are more reliable than one expensive, perfect one.
 
-### Roadmap вовлечённости
+**Flexibility** — instant retargeting of the whole network to a new goal. A gamma-ray burst, a solar flare, an unexpected transient — the swarm reacts immediately.
 
-Психология участия требует постоянной подпитки. Не только большие открытия — но и непрерывный поток маленьких побед.
+**Built-in self-verification** — every observation is automatically verified by two independent subsets of baselines and by closure-phase triangles. Professional telescopes have no equivalent mechanism built into their protocol.
 
-#### Фаза 1 — Драйв (0-6 месяцев, 10-50 узлов)
+**Cost** — a planetary radio telescope for the price of a used car per participant.
 
-Люди приходят на идею. Новизна, причастность, "я часть чего-то большого".
+#### Where Professional Telescopes Win
 
-Инфоповоды: первый сигнал, первая корреляция, первое изображение Солнца. Всё уже известно науке — но для участников это личная победа.
+**Single-node sensitivity** — the 500-meter FAST dish collects signal that a thousand two-meter dishes can't match combined. Aperture physics is unforgiving for faint point sources.
 
-#### Фаза 2 — Первые достижения (6-18 месяцев, 50-200 узлов)
+**High frequencies** — millimeter and submillimeter bands require professional hardware, cryogenic amplifiers, and ideal atmospheric conditions.
 
-Инфоповоды которые любительская астрономия раньше не делала: первое интерферометрическое изображение любительской сетью, непрерывный мониторинг пульсара 30 дней, локализация солнечной вспышки триангуляцией.
+**Deep pointed observations** — when you need to stare at one point for a very long time at the sensitivity limit, a professional telescope is irreplaceable.
 
-Привлекает новую волну — серьёзных энтузиастов которым важен результат.
+#### Conclusion
 
-#### Фаза 3 — Реальная наука (18-36 месяцев, 200-1000 узлов)
+SWARNET and professional telescopes aren't competitors — they're partners. A professional telescope looks deep at one point. SWARNET looks wide at the whole sky at once.
 
-То что профессионалам недоступно: непрерывный мониторинг всего неба, обнаружение транзиентов, измерения которые профессионалы не делали из-за дороговизны времени. Первый препринт.
-
-#### Фаза 4 — Публикация (36+ месяцев, 1000+ узлов)
-
-Статья в рецензируемом журнале. Переломный момент — SWARNET становится легитимным научным инструментом. Приток академических партнёров, гранты, новая волна участников.
-
-**Между фазами — постоянный поток:**
-
-- Еженедельный дайджест наблюдений
-- Карта сети в реальном времени
-- Личная статистика каждого участника
-- Рейтинг узлов по качеству и географии
+SWARNET finds interesting objects and events — professional telescopes study them in detail. It's a natural division of labor that strengthens both.
 
 ---
 
-### Виртуальный телескоп
+### Capture Resistance
 
-Каждый узел хранит локальный буфер сырых IQ данных. Корреляция выполняется не в реальном времени а по запросу — выбираешь любые узлы, любой временной интервал, считаешь visibility постфактум.
+**Weight is tied to physical contribution** — it can't be bought without real hardware.
 
-Это превращает SWARNET из инструмента наблюдений в **архив сырых радиоданных** из которого можно конструировать виртуальные телескопы любой конфигурации ретроспективно. Данные не умирают после наблюдения — они живут и используются снова с новыми алгоритмами, новыми парами узлов, новыми научными вопросами.
+**A cap on any single participant's weight** — no more than X% of the network's total weight.
 
-**Многоуровневый буфер на каждом узле:**
+**Geographic diversification** — nodes in the same region have diminishing marginal value.
+
+**A change of ownership resets history** — a purchased account gets the hardware without the reputation.
+
+**A time barrier** — weight accrues slowly, so a fast takeover is impossible.
+
+**Closure-phase verification** — fake nodes are exposed through inconsistencies in correlations.
+
+---
+
+### Engagement Roadmap
+
+Participation psychology needs constant reinforcement — not just big discoveries, but a continuous stream of small wins.
+
+#### Phase 1 — Drive (0-6 months, 10-50 nodes)
+
+People join for the idea. Novelty, belonging, "I'm part of something bigger."
+
+Milestones: first signal, first correlation, first image of the Sun. All already known to science — but for participants, it's a personal win.
+
+#### Phase 2 — First Achievements (6-18 months, 50-200 nodes)
+
+Milestones amateur astronomy hasn't done before: the first interferometric image from an amateur network, 30 days of continuous pulsar monitoring, solar-flare localization by triangulation.
+
+Draws in a new wave — serious enthusiasts who care about the result.
+
+#### Phase 3 — Real Science (18-36 months, 200-1000 nodes)
+
+Things professionals can't do: continuous whole-sky monitoring, transient detection, measurements professionals skip because their time is too expensive. First preprint.
+
+#### Phase 4 — Publication (36+ months, 1000+ nodes)
+
+A paper in a peer-reviewed journal. A turning point — SWARNET becomes a legitimate scientific instrument. Influx of academic partners, grants, a new wave of participants.
+
+**Between phases — a constant stream:**
+
+- Weekly observation digest
+- Real-time network map
+- Personal stats for every participant
+- Node leaderboard by quality and geography
+
+---
+
+### Virtual Telescope
+
+Every node keeps a local buffer of raw IQ data. Correlation doesn't run in real time — it runs on demand: pick any nodes, any time interval, and compute visibility after the fact.
+
+This turns SWARNET from an observing instrument into an **archive of raw radio data** from which virtual telescopes of any configuration can be constructed retrospectively. Data doesn't die after the observation — it lives on and gets reused with new algorithms, new node pairs, new scientific questions.
+
+**Multi-tier buffer on every node:**
 
 ```
-Горячий буфер   — последние 24-48 часов, SSD, быстрый доступ
-Тёплый буфер    — последние 30 дней, HDD
-Холодный архив  — избранные наблюдения навсегда, по решению сообщества
+Hot buffer   — last 24-48 hours, SSD, fast access
+Warm buffer  — last 30 days, HDD
+Cold archive — selected observations kept forever, by community decision
 ```
 
-Участник сам выбирает сколько хранить. Больше хранишь — больше вес в системе — больше научных возможностей для всей сети.
+Each participant chooses how much to store. Store more — gain more weight in the system — enable more scientific opportunities for the whole network.
 
-**Альтернативная модель — хранение по запросу:**
+**Alternative model — storage on demand:**
 
-Узлы держат сырые данные в коротком буфере (24-48 часов). Виртуальные телескопы запрашивают нужные узлы и интервалы, считают visibility и сохраняют результат в SwarDrift. После успешной корреляции сырые данные удаляются — хранится только то на что был запрос. Приоритет обработки становится отдельным измерением весовой демократии — сообщество голосует не только за цели наблюдений но и за то какие данные скоррелировать до очистки буфера.
-
----
-
-### Протоколы
-
-**SwarMesh** — протокол синхронизации времени. Работает поверх UWB и LoRa SX1280. Децентрализованный, не требует центрального сервера времени. Разрабатывается как независимый открытый стандарт.
-
-**SwarDrift** — протокол передачи и хранения visibility. Content-addressable хранилище с встроенной дедупликацией и криптографической верификацией. Построен на принципах Delay-Tolerant Networking — данные доходят до цели даже при нестабильном соединении. Каждая запись адресуется хешем, одинаковые visibility хранятся один раз, повторные наблюдения переиспользуют кэш.
+Nodes keep raw data in a short buffer (24-48 hours). Virtual telescopes request the nodes and intervals they need, compute visibility, and save the result to SwarDrift. After successful correlation, the raw data is deleted — only what was requested is kept. Processing priority becomes a separate dimension of weighted democracy — the community votes not only on observation targets but also on which data to correlate before the buffer is cleared.
 
 ---
 
-### Данные
+### Protocols
 
-Все данные открыты и бесплатны для всех. Без исключений.
+**SwarMesh** — the time-synchronization protocol. Runs over UWB and LoRa SX1280. Decentralized, requires no central time server. Developed as an independent open standard.
 
-Никакой монетизации внутри системы. Деньги внутри протокола разрушают мотивацию — приходят не те люди, система оптимизируется не под науку.
-
----
-
-### Устойчивость
-
-SWARNET не требует денег для существования:
-
-- Корреляция — распределённая, считают сами ноды
-- Хранение данных — у участников, дедуплицированное
-- Синхронизация — через GPS, UWB и LoRa, без центрального сервера
-- Разработка — open source, сообщество
-
-Система которая не зависит от финансирования не может быть закрыта. Это принципиальное архитектурное решение.
-
-Продажа готовых нод — отдельный бизнес вне протокола. Хочешь собрать сам — полная документация открыта.
+**SwarDrift** — the protocol for transferring and storing visibility. A content-addressable store with built-in deduplication and cryptographic verification. Built on Delay-Tolerant Networking principles — data reaches its destination even over an unstable connection. Every record is addressed by hash; identical visibilities are stored once; repeated observations reuse the cache.
 
 ---
 
-### Первые цели
+### Data
 
-- **Картирование галактического водорода** — линия 21см, каждый узел вносит вклад в глобальную карту
-- **Солнечные вспышки и CME** — мониторинг в реальном времени, локализация триангуляцией
-- **Мониторинг пульсаров** — яркие пульсары доступны небольшим антеннам
-- **Метеорные потоки** — отражение радиосигналов от метеорных следов
-- **Транзиенты** — быстрые радиовсплески, локализация и мониторинг
+All data is open and free for everyone. No exceptions.
+
+No monetization inside the system. Money inside the protocol destroys motivation — it attracts the wrong people, and the system optimizes for something other than science.
 
 ---
 
-### Для кого
+### Sustainability
 
-Волонтёры, радиолюбители, техногики, геймеры, учёные, обсерватории, образовательные учреждения, исследователи governance.
+SWARNET doesn't need money to exist:
 
-**Волонтёры** — поставь узел, стань частью телескопа размером с планету, голосуй за научные цели пропорционально вкладу.
+- Correlation — distributed, computed by the nodes themselves
+- Data storage — held by participants, deduplicated
+- Synchronization — via GPS, UWB, and LoRa, with no central server
+- Development — open source, community-driven
 
-**Радиолюбители и техногики** — реальная наука, открытый протокол, интересные технические задачи.
+A system that doesn't depend on funding can't be shut down. This is a deliberate architectural decision.
 
-**Геймеры и владельцы серверов** — compute нода, участие без тарелки.
-
-**Учёные и обсерватории** — доступ к данным глобальной сети, возможность предлагать научные цели, публикации с реальными результатами.
-
-**Образовательные учреждения** — живой инструмент для преподавания радиоастрономии, интерферометрии, распределённых систем.
+Selling ready-made nodes is a separate business outside the protocol. Want to build your own — full documentation is open.
 
 ---
 
-### Экосистема и будущая интеграция
+### First Targets
+
+- **Galactic hydrogen mapping** — the 21cm line; every node contributes to the global map
+- **Solar flares and CMEs** — real-time monitoring, localization by triangulation
+- **Pulsar monitoring** — bright pulsars are accessible to small antennas
+- **Meteor showers** — radio-signal reflection off meteor trails
+- **Transients** — fast radio bursts, localization and monitoring
+
+---
+
+### Who It's For
+
+Volunteers, radio amateurs, tech geeks, gamers, scientists, observatories, educational institutions, governance researchers.
+
+**Volunteers** — set up a node, become part of a planet-sized telescope, vote on scientific targets in proportion to your contribution.
+
+**Radio amateurs and tech geeks** — real science, an open protocol, interesting technical problems.
+
+**Gamers and server owners** — a compute node, participation without a dish.
+
+**Scientists and observatories** — access to global network data, the ability to propose scientific targets, publications with real results.
+
+**Educational institutions** — a living tool for teaching radio astronomy, interferometry, and distributed systems.
+
+---
+
+### Ecosystem and Future Integration
 
 #### Meshtastic
 
-Meshtastic — глобальная mesh сеть на базе LoRa с тысячами узлов по всему миру. Открытый протокол, активное сообщество, именно та аудитория которая строит SWARNET.
+Meshtastic is a global LoRa-based mesh network with thousands of nodes worldwide. An open protocol, an active community — exactly the audience building SWARNET.
 
-- **Сейчас** — Meshtastic для служебных сообщений между узлами без интернета
-- **Среднесрок** — существующие Meshtastic узлы на SX1280 становятся точками синхронизации
-- **Долгосрок** — расширение протокола Meshtastic для точных временных меток как open source contribution
+- **Now** — Meshtastic for service messages between nodes without internet
+- **Mid-term** — existing Meshtastic nodes on SX1280 become synchronization points
+- **Long-term** — extending the Meshtastic protocol with precise timestamps as an open-source contribution
 
-#### SwarMesh и SwarDrift как открытые стандарты
+#### SwarMesh and SwarDrift as Open Standards
 
-Принципы заложенные в SWARNET применимы за пределами радиоастрономии. Распределённые сенсорные сети, океанические исследовательские дроны, атмосферный мониторинг — везде где нужен рой автономных устройств с точной временной координацией и верифицируемыми данными без центрального управления.
+The principles built into SWARNET apply beyond radio astronomy. Distributed sensor networks, ocean research drones, atmospheric monitoring — anywhere a swarm of autonomous devices needs precise time coordination and verifiable data without central control.
 
-SwarMesh и SwarDrift как протоколы и SWARNET как первая реализация — основа для более широкой экосистемы распределённых научных инструментов.
+SwarMesh and SwarDrift as protocols, and SWARNET as their first implementation, form the basis for a broader ecosystem of distributed scientific instruments.
 
 ---
 
-### Статус
+### Status
 
-Проект на стадии концепции. Сайт: **swarnet.org**. Репозиторий: **github.com/SWARNET/swarnet**.
+The project is at the concept stage. Website: **swarnet.org**. Repository: **github.com/SWARNET/swarnet**.
 
-Ищем первых участников, научных партнёров и энтузиастов готовых поставить первые узлы.
+Looking for first participants, scientific partners, and enthusiasts ready to set up the first nodes.
 
 ---
 
 *SWARNET — Synthetic Wide Aperture Radio NETwork*
-*SwarMesh — протокол синхронизации*
-*SwarDrift — протокол передачи и хранения данных*
-*Swarmer — участник сети*
+*SwarMesh — synchronization protocol*
+*SwarDrift — data transfer and storage protocol*
+*Swarmer — a network participant*

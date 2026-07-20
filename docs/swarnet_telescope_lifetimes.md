@@ -1,44 +1,44 @@
-# Времена жизни виртуальных телескопов и commitment-механика
+# Virtual Telescope Lifetimes and Commitment Mechanics
 
-*Дополнение от 02.07.2026 к SwarGravity v2*
-
----
-
-## Как это устроено в профессиональной радиоастрономии
-
-- **Imaging** — 4-12 часов на цель. Суперсинтез апертуры: вращение Земли за часы превращает каждую базу в дугу в UV-плоскости, покрытие радикально плотнее без новых антенн.
-- **Глубокие интеграции** — сотни часов сессиями за месяцы. Чувствительность ~ √времени.
-- **Мониторинг** — годы (pulsar timing arrays: 15+ лет — детекция гравитационно-волнового фона).
-- **Транзиенты** — реакция секунды-минуты, follow-up часы-дни.
-
-Заявки на семестр, oversubscription топовых инструментов 4-8x — 80% хороших заявок отклоняются из-за нехватки времени. Это главная ниша SWARNET.
+*Addendum from 2026-07-02 to SwarGravity v2*
 
 ---
 
-## Спектр времён жизни телескопов SWARNET
+## How This Works in Professional Radio Astronomy
 
-| Тип | Время жизни | Механика |
+- **Imaging** — 4-12 hours per target. Aperture super-synthesis: as Earth rotates over the course of hours, each baseline traces an arc in the UV-plane, making coverage radically denser without adding antennas.
+- **Deep integrations** — hundreds of hours across sessions spanning months. Sensitivity scales as √time.
+- **Monitoring** — years (pulsar timing arrays: 15+ years to detect the gravitational-wave background).
+- **Transients** — reaction time of seconds to minutes, follow-up over hours to days.
+
+Proposals are submitted per semester, and oversubscription on top-tier instruments runs 4-8x — 80% of good proposals are rejected for lack of time. This is SWARNET's main niche.
+
+---
+
+## The Spectrum of SWARNET Telescope Lifetimes
+
+| Type | Lifetime | Mechanics |
 |---|---|---|
-| **Вспышка** | минуты-часы | транзиент = мощный внезапный аттрактор; конденсация, отработка, испарение |
-| **Сессия** | часы-сутки | снимок с суперсинтезом за счёт вращения Земли |
-| **Кампания** | недели-месяцы | периодическая реконденсация на цель; интеграция копится в SwarDrift между сессиями без непрерывного удержания ресурсов |
-| **Постоянный** | годы | мониторинг пульсаров, калибровка; бессмертный аттрактор с гарантированным минимумом ресурсов |
+| **Burst** | minutes-hours | a transient is a sudden, powerful attractor; condensation, follow-up, evaporation |
+| **Session** | hours-days | a snapshot with super-synthesis from Earth's rotation |
+| **Campaign** | weeks-months | periodic re-condensation on a target; integration accumulates in SwarDrift between sessions without continuously holding resources |
+| **Permanent** | years | pulsar monitoring, calibration; an immortal attractor with a guaranteed resource minimum |
 
-Суперсинтез и накопление интеграции через content-addressable хранилище — два места, где архитектура SWARNET получает профессиональные возможности бесплатно.
+Super-synthesis and integration accumulation via content-addressable storage are the two places where SWARNET's architecture gets professional-grade capability for free.
 
 ---
 
-## Commitment-механика (weight staking без денег)
+## Commitment Mechanics (Weight Staking Without Money)
 
-**Проблема:** длинные проекты требуют стабильного поля, а гравитационное поле волатильно — интерес перетекает к ярким сиюминутным целям. Тирания транзиентов убивает медленную науку.
+**The problem:** long projects need a stable field, but the gravitational field is volatile — interest flows toward bright, momentary targets. The tyranny of transients kills slow science.
 
-**Решение:** участник может закладывать вес на цель на фиксированный срок (N месяцев). Запертый вес:
-- не может быть переброшен на другую цель до истечения срока
-- обеспечивает стабильную составляющую поля для кампаний и мониторинга
-- возможно, даёт повышенный ретроспективный множитель при результате (награда за терпение)
+**The solution:** a participant can stake weight on a target for a fixed term (N months). Locked weight:
+- can't be redirected to another target until the term expires
+- provides a stable field component for campaigns and monitoring
+- may earn a boosted retrospective multiplier on success (a reward for patience)
 
-**Следствие — две скорости одновременно:**
-- Запертое поле держит медленную науку (кампании, мониторинг)
-- Свободное поле реагирует на транзиенты за минуты
+**Consequence — two speeds at once:**
+- The locked field sustains slow science (campaigns, monitoring)
+- The free field reacts to transients within minutes
 
-Профессиональный телескоп не может бросить плановую программу ради транзиента. SWARNET делает обе скорости параллельно — этого нет ни у одного инструмента.
+A professional telescope can't drop its scheduled program for a transient. SWARNET runs both speeds in parallel — no other instrument does that.

@@ -1,381 +1,381 @@
 # SWARNET Learning Roadmap
 
-Карта знаний для понимания и построения распределённого радиотелескопа.
-Не нужно знать всё — команда закрывает разные области. Но основателю полезно иметь общее понимание каждой.
+A knowledge map for understanding and building a distributed radio telescope.
+You don't need to know it all — the team covers different areas. But it helps the founder to have a general understanding of each.
 
 ---
 
-## 1. Математика
+## 1. Mathematics
 
-### 1.1 Комплексные числа
-Фундамент для IQ сигналов и visibility функции.
+### 1.1 Complex Numbers
+The foundation for IQ signals and the visibility function.
 
-**Книги:**
-- Needham, *Visual Complex Analysis* — лучшее геометрическое введение, без занудства
-- Schaum's Outline: Complex Variables — задачник
+**Books:**
+- Needham, *Visual Complex Analysis* — the best geometric introduction, no tedium
+- Schaum's Outline: Complex Variables — a problem book
 
-**Онлайн:**
-- 3Blue1Brown, "Imaginary numbers are real" (YouTube) — визуальное объяснение за 30 минут
+**Online:**
+- 3Blue1Brown, "Imaginary numbers are real" (YouTube) — a visual explanation in 30 minutes
 
-**Задачи:**
-- Перемножить два комплексных числа геометрически
-- Объяснить что такое фаза через единичную окружность
-
----
-
-### 1.2 Преобразование Фурье
-Центральный инструмент всей обработки сигналов и интерферометрии.
-
-**Книги:**
-- Bracewell, *The Fourier Transform and Its Applications* — классика, есть всё
-- Körner, *Fourier Analysis* — математически строго но читабельно
-
-**Онлайн:**
-- 3Blue1Brown, "But what is the Fourier Transform?" (YouTube) — лучшее визуальное объяснение
-- Paul Bourke, Fourier Transform tutorial — практично, с кодом
-
-**Задачи:**
-- Написать FFT на Python с нуля
-- Применить FFT к звуковому файлу, найти основные частоты
-- Объяснить теорему Найквиста
+**Exercises:**
+- Multiply two complex numbers geometrically
+- Explain what phase means using the unit circle
 
 ---
 
-### 1.3 Линейная алгебра
-Корреляционные матрицы, восстановление изображений.
+### 1.2 Fourier Transform
+The central tool of all signal processing and interferometry.
 
-**Книги:**
-- Strang, *Introduction to Linear Algebra* — стандарт, отличный
-- Strang, *Linear Algebra and Its Applications* — больше приложений
+**Books:**
+- Bracewell, *The Fourier Transform and Its Applications* — a classic, covers everything
+- Körner, *Fourier Analysis* — mathematically rigorous but readable
 
-**Онлайн:**
-- MIT 18.06 (Gilbert Strang, YouTube/OpenCourseWare) — бесплатный полный курс
+**Online:**
+- 3Blue1Brown, "But what is the Fourier Transform?" (YouTube) — the best visual explanation
+- Paul Bourke, Fourier Transform tutorial — practical, with code
+
+**Exercises:**
+- Write an FFT from scratch in Python
+- Apply the FFT to an audio file and find its main frequencies
+- Explain the Nyquist theorem
+
+---
+
+### 1.3 Linear Algebra
+Correlation matrices, image reconstruction.
+
+**Books:**
+- Strang, *Introduction to Linear Algebra* — the standard, excellent
+- Strang, *Linear Algebra and Its Applications* — more applications
+
+**Online:**
+- MIT 18.06 (Gilbert Strang, YouTube/OpenCourseWare) — a full free course
 - 3Blue1Brown, "Essence of Linear Algebra" (YouTube)
 
-**Задачи:**
-- Задачник к курсу MIT 18.06
+**Exercises:**
+- The problem set for the MIT 18.06 course
 
 ---
 
-### 1.4 Теория вероятностей и статистика
-Шумы, усреднение, доверительные интервалы, оценка качества данных.
+### 1.4 Probability Theory and Statistics
+Noise, averaging, confidence intervals, data-quality estimation.
 
-**Книги:**
-- Jaynes, *Probability Theory: The Logic of Science* — глубокое байесовское понимание
-- DeGroot & Schervish, *Probability and Statistics* — классический учебник
+**Books:**
+- Jaynes, *Probability Theory: The Logic of Science* — a deep Bayesian perspective
+- DeGroot & Schervish, *Probability and Statistics* — a classic textbook
 
-**Онлайн:**
-- Khan Academy Statistics — базовый уровень
-- StatQuest (YouTube) — визуально, понятно
-
----
-
-### 1.5 Теория графов
-Архитектура сети базовых линий, closure phase треугольники, маршрутизация.
-
-**Книги:**
-- Diestel, *Graph Theory* — свободно доступен онлайн, строго
-- Sedgewick & Wayne, *Algorithms* (часть про графы) — практично, с кодом
-
-**Онлайн:**
-- Coursera: Graph Theory (UC San Diego) — хороший практический курс
-- Algorithms Part II (Sedgewick, Coursera) — графовые алгоритмы
+**Online:**
+- Khan Academy Statistics — a basic level
+- StatQuest (YouTube) — visual, clear
 
 ---
 
-## 2. Физика
+### 1.5 Graph Theory
+The architecture of the baseline network, closure-phase triangles, routing.
 
-### 2.1 Электромагнетизм
-Волны, поляризация, антенны — физическая основа всего.
+**Books:**
+- Diestel, *Graph Theory* — freely available online, rigorous
+- Sedgewick & Wayne, *Algorithms* (the graphs section) — practical, with code
 
-**Книги:**
-- Griffiths, *Introduction to Electrodynamics* — лучший вводный учебник
-- Hayt & Buck, *Engineering Electromagnetics* — инженерный угол
+**Online:**
+- Coursera: Graph Theory (UC San Diego) — a good practical course
+- Algorithms Part II (Sedgewick, Coursera) — graph algorithms
 
-**Онлайн:**
+---
+
+## 2. Physics
+
+### 2.1 Electromagnetism
+Waves, polarization, antennas — the physical foundation of everything.
+
+**Books:**
+- Griffiths, *Introduction to Electrodynamics* — the best introductory textbook
+- Hayt & Buck, *Engineering Electromagnetics* — the engineering angle
+
+**Online:**
 - MIT 8.03 Physics III: Vibrations and Waves (OpenCourseWare)
-- Walter Lewin лекции по электромагнетизму (YouTube)
+- Walter Lewin's electromagnetism lectures (YouTube)
 
 ---
 
-### 2.2 Радиофизика и теория антенн
-Диаграммы направленности, шумовая температура, усиление, потери.
+### 2.2 Radio Physics and Antenna Theory
+Radiation patterns, noise temperature, gain, losses.
 
-**Книги:**
-- Balanis, *Antenna Theory: Analysis and Design* — стандарт индустрии
-- Kraus, *Radio Astronomy* — классика, специфично для нашей задачи
-- Pozar, *Microwave Engineering* — СВЧ цепи и компоненты
+**Books:**
+- Balanis, *Antenna Theory: Analysis and Design* — the industry standard
+- Kraus, *Radio Astronomy* — a classic, specific to our task
+- Pozar, *Microwave Engineering* — microwave circuits and components
 
-**Онлайн:**
-- Antenna Theory (antennatheory.com) — бесплатный онлайн учебник
-- ARRL Antenna Book — практично для радиолюбителей
-
----
-
-### 2.3 Радиоастрономия
-Источники, наблюдательные техники, калибровка.
-
-**Книги:**
-- Wilson, Rohlfs & Hüttemeister, *Tools of Radio Astronomy* — главный учебник по предмету
-- Burke, Graham-Smith & Wilkinson, *An Introduction to Radio Astronomy* — более доступный
-- Condon & Ransom, *Essential Radio Astronomy* — бесплатно онлайн на NRAO сайте
-
-**Онлайн:**
-- NRAO Essential Radio Astronomy (ERA) — бесплатный онлайн курс с задачами
-- coursera.org: Radio Astronomy (различные университеты)
+**Online:**
+- Antenna Theory (antennatheory.com) — a free online textbook
+- ARRL Antenna Book — practical, for radio amateurs
 
 ---
 
-### 2.4 Интерферометрия и VLBI
-Специфика распределённых телескопов.
+### 2.3 Radio Astronomy
+Sources, observing techniques, calibration.
 
-**Книги:**
-- Thompson, Moran & Swenson, *Interferometry and Synthesis in Radio Astronomy* — библия интерферометрии, 3-е издание бесплатно онлайн
-- Taylor, Carilli & Perley (ред.), *Synthesis Imaging in Radio Astronomy II* — бесплатно онлайн
+**Books:**
+- Wilson, Rohlfs & Hüttemeister, *Tools of Radio Astronomy* — the main textbook on the subject
+- Burke, Graham-Smith & Wilkinson, *An Introduction to Radio Astronomy* — more accessible
+- Condon & Ransom, *Essential Radio Astronomy* — free online on the NRAO site
 
-**Онлайн:**
-- NRAO Synthesis Imaging Workshop материалы — лекции и задачи
-- Event Horizon Telescope collaboration papers — реальная наука
-
----
-
-## 3. Обработка сигналов (DSP)
-
-### 3.1 Основы DSP
-FFT, фильтры, спектральный анализ.
-
-**Книги:**
-- Proakis & Manolakis, *Digital Signal Processing* — классический учебник
-- Smith, *The Scientist and Engineer's Guide to Digital Signal Processing* — бесплатно онлайн, очень практично
-- Lyons, *Understanding Digital Signal Processing* — доступно, с иллюстрациями
-
-**Онлайн:**
-- dspguide.com — бесплатная книга Смита онлайн
-- DSP First (McClellan et al.) — курс с интерактивными демо
-
-**Задачи:**
-- Написать FIR фильтр на Python
-- Реализовать спектрограмму для аудиофайла
-- Демодулировать FM радио с RTL-SDR
+**Online:**
+- NRAO Essential Radio Astronomy (ERA) — a free online course with exercises
+- coursera.org: Radio Astronomy (various universities)
 
 ---
 
-### 3.2 IQ сигналы и SDR
-Архитектура программно-определяемых радиоприёмников.
+### 2.4 Interferometry and VLBI
+The specifics of distributed telescopes.
 
-**Онлайн:**
-- PySDR (pysdr.org) — бесплатная книга, Python, практично, именно про SDR
-- GNU Radio tutorials — практические примеры
-- RTL-SDR Blog (rtl-sdr.com) — практика с дешёвым железом
+**Books:**
+- Thompson, Moran & Swenson, *Interferometry and Synthesis in Radio Astronomy* — the bible of interferometry, 3rd edition free online
+- Taylor, Carilli & Perley (eds.), *Synthesis Imaging in Radio Astronomy II* — free online
 
-**Задачи:**
-- Принять FM радио на RTL-SDR и демодулировать в Python
-- Записать IQ данные и проанализировать спектр
-- Найти линию водорода 21см
+**Online:**
+- NRAO Synthesis Imaging Workshop materials — lectures and exercises
+- Event Horizon Telescope collaboration papers — real science
 
 ---
 
-### 3.3 Синхронизация времени
-GPS, GPSDO, PTP, консенсус.
+## 3. Digital Signal Processing (DSP)
 
-**Книги:**
-- Lombardi, *NIST Handbook of Frequency Stability* — бесплатно на сайте NIST
-- Vig, *Introduction to Quartz Frequency Standards* — бесплатно онлайн
+### 3.1 DSP Fundamentals
+FFT, filters, spectral analysis.
 
-**Онлайн:**
-- IEEE 1588 PTP стандарт и туториалы
-- GPSd документация — работа с GPS на Linux
-- chrony документация — NTP/PTP на Linux
+**Books:**
+- Proakis & Manolakis, *Digital Signal Processing* — a classic textbook
+- Smith, *The Scientist and Engineer's Guide to Digital Signal Processing* — free online, very practical
+- Lyons, *Understanding Digital Signal Processing* — accessible, with illustrations
 
----
+**Online:**
+- dspguide.com — Smith's free book online
+- DSP First (McClellan et al.) — a course with interactive demos
 
-## 4. Радиотехника и электротехника
-
-### 4.1 Схемотехника и электроника
-
-**Книги:**
-- Horowitz & Hill, *The Art of Electronics* — библия электронщика
-- Sedra & Smith, *Microelectronic Circuits* — более академично
-
-**Онлайн:**
-- All About Circuits (allaboutcircuits.com) — бесплатный онлайн учебник
-- EEVBLOG (YouTube) — практическая электроника
+**Exercises:**
+- Write an FIR filter in Python
+- Implement a spectrogram for an audio file
+- Demodulate FM radio with an RTL-SDR
 
 ---
 
-### 4.2 СВЧ техника
-LNB, усилители, фидерные линии.
+### 3.2 IQ Signals and SDR
+The architecture of software-defined radio receivers.
 
-**Книги:**
-- Pozar, *Microwave Engineering* — стандарт
+**Online:**
+- PySDR (pysdr.org) — a free book, Python, practical, specifically about SDR
+- GNU Radio tutorials — practical examples
+- RTL-SDR Blog (rtl-sdr.com) — hands-on with cheap hardware
 
-**Онлайн:**
-- Microwaves101 (microwaves101.com) — бесплатная энциклопедия СВЧ техники
-
----
-
-### 4.3 Встраиваемые системы и Linux
-
-**Онлайн:**
-- Raspberry Pi Foundation документация — бесплатно онлайн
-- learn.adafruit.com — практические проекты
-
-**Задачи:**
-- Поднять GPS с PPS на Raspberry Pi
-- Настроить chrony для синхронизации по PPS
-- Написать watchdog для автоперезапуска сервиса
+**Exercises:**
+- Receive FM radio on an RTL-SDR and demodulate it in Python
+- Record IQ data and analyze the spectrum
+- Find the 21cm hydrogen line
 
 ---
 
-## 5. Компьютерные науки
+### 3.3 Time Synchronization
+GPS, GPSDO, PTP, consensus.
 
-### 5.1 Алгоритмы и структуры данных
+**Books:**
+- Lombardi, *NIST Handbook of Frequency Stability* — free on the NIST site
+- Vig, *Introduction to Quartz Frequency Standards* — free online
 
-**Книги:**
-- Sedgewick & Wayne, *Algorithms* (4th ed.) — лучший практический учебник
-- Cormen et al., *Introduction to Algorithms* (CLRS) — академический стандарт
+**Online:**
+- IEEE 1588 PTP standard and tutorials
+- GPSd documentation — working with GPS on Linux
+- chrony documentation — NTP/PTP on Linux
 
-**Онлайн:**
+---
+
+## 4. Radio Engineering and Electrical Engineering
+
+### 4.1 Circuit Design and Electronics
+
+**Books:**
+- Horowitz & Hill, *The Art of Electronics* — the electronics engineer's bible
+- Sedra & Smith, *Microelectronic Circuits* — more academic
+
+**Online:**
+- All About Circuits (allaboutcircuits.com) — a free online textbook
+- EEVBLOG (YouTube) — practical electronics
+
+---
+
+### 4.2 Microwave Engineering
+LNBs, amplifiers, feed lines.
+
+**Books:**
+- Pozar, *Microwave Engineering* — the standard
+
+**Online:**
+- Microwaves101 (microwaves101.com) — a free microwave-engineering encyclopedia
+
+---
+
+### 4.3 Embedded Systems and Linux
+
+**Online:**
+- Raspberry Pi Foundation documentation — free online
+- learn.adafruit.com — hands-on projects
+
+**Exercises:**
+- Set up GPS with PPS on a Raspberry Pi
+- Configure chrony for PPS-based synchronization
+- Write a watchdog to auto-restart a service
+
+---
+
+## 5. Computer Science
+
+### 5.1 Algorithms and Data Structures
+
+**Books:**
+- Sedgewick & Wayne, *Algorithms* (4th ed.) — the best practical textbook
+- Cormen et al., *Introduction to Algorithms* (CLRS) — the academic standard
+
+**Online:**
 - Algorithms Part I & II (Sedgewick, Coursera)
-- LeetCode / HackerRank — задачи
+- LeetCode / HackerRank — practice problems
 
 ---
 
-### 5.2 Распределённые системы
+### 5.2 Distributed Systems
 
-**Книги:**
-- Kleppmann, *Designing Data-Intensive Applications* — лучшая современная книга
-- Tanenbaum & Van Steen, *Distributed Systems* — классический учебник, бесплатно онлайн
+**Books:**
+- Kleppmann, *Designing Data-Intensive Applications* — the best modern book on the subject
+- Tanenbaum & Van Steen, *Distributed Systems* — a classic textbook, free online
 
-**Онлайн:**
-- MIT 6.824 Distributed Systems (csail.mit.edu) — лекции и лабы бесплатно онлайн
-- Martin Kleppmann лекции (YouTube)
+**Online:**
+- MIT 6.824 Distributed Systems (csail.mit.edu) — lectures and labs, free online
+- Martin Kleppmann's lectures (YouTube)
 
-**Задачи:**
-- Реализовать Raft консенсус (raft.github.io — визуализация)
-- MIT 6.824 лабораторные работы
+**Exercises:**
+- Implement Raft consensus (raft.github.io — visualization)
+- MIT 6.824 lab assignments
 
 ---
 
-### 5.3 Сетевые протоколы и P2P
+### 5.3 Network Protocols and P2P
 
-**Книги:**
-- Fall & Stevens, *TCP/IP Illustrated* — глубоко про сети
+**Books:**
+- Fall & Stevens, *TCP/IP Illustrated* — a deep dive into networking
 
-**Онлайн:**
-- IPFS документация — content-addressable storage
-- libp2p документация — P2P библиотека
+**Online:**
+- IPFS documentation — content-addressable storage
+- libp2p documentation — a P2P library
 - DTN/Bundle Protocol RFC 5050
 
 ---
 
-### 5.4 Криптография
+### 5.4 Cryptography
 
-**Книги:**
-- Boneh & Shoup, *A Graduate Course in Applied Cryptography* — бесплатно онлайн
-- Ferguson, Schneier & Kohno, *Cryptography Engineering* — практично
+**Books:**
+- Boneh & Shoup, *A Graduate Course in Applied Cryptography* — free online
+- Ferguson, Schneier & Kohno, *Cryptography Engineering* — practical
 
-**Онлайн:**
-- Coursera: Cryptography I (Dan Boneh, Stanford) — лучший онлайн курс
+**Online:**
+- Coursera: Cryptography I (Dan Boneh, Stanford) — the best online course
 
 ---
 
-### 5.5 Базы данных и хранилища
+### 5.5 Databases and Storage
 
-**Книги:**
-- Kleppmann (уже выше) — покрывает и БД
+**Books:**
+- Kleppmann (already listed above) — also covers databases
 
-**Онлайн:**
+**Online:**
 - CMU 15-445 Database Systems (Carnegie Mellon, YouTube)
-- Git internals документация — пример content-addressable storage
+- Git internals documentation — an example of content-addressable storage
 
 ---
 
-## 6. Радиоастрономия на практике
+## 6. Radio Astronomy in Practice
 
-### 6.1 Любительская радиоастрономия
+### 6.1 Amateur Radio Astronomy
 
-**Онлайн:**
+**Online:**
 - Society of Amateur Radio Astronomers (radio-astronomy.org)
-- Radio Jove (NASA) — наблюдение Юпитера
-- SARA журнал — бесплатно для членов
+- Radio Jove (NASA) — observing Jupiter
+- SARA journal — free for members
 
-**Проекты для старта:**
-- Детектор метеоров на RTL-SDR
-- Наблюдение линии водорода 21см (минимум: RTL-SDR + рупорная антенна)
-- Мониторинг солнечных вспышек
-
----
-
-### 6.2 Калибровка и обработка данных
-
-**Онлайн:**
-- CASA документация — стандартный пакет для обработки радиоданных
-- DiFX документация — open source VLBI коррелятор
+**Starter projects:**
+- A meteor detector built on RTL-SDR
+- Observing the 21cm hydrogen line (minimum: RTL-SDR + horn antenna)
+- Solar flare monitoring
 
 ---
 
-## 7. Управление и governance
+### 6.2 Calibration and Data Processing
 
-### 7.1 Управление общими ресурсами
-
-**Книги:**
-- Ostrom, *Governing the Commons* — классика, обязательно
-- Ostrom, *Understanding Institutional Diversity* — глубже
+**Online:**
+- CASA documentation — the standard package for radio-data processing
+- DiFX documentation — an open-source VLBI correlator
 
 ---
 
-### 7.2 Теория игр и стимулы
+## 7. Governance
 
-**Книги:**
-- Osborne, *An Introduction to Game Theory* — бесплатно онлайн
-- Nisan et al., *Algorithmic Game Theory* — бесплатно онлайн
+### 7.1 Governing the Commons
 
-**Онлайн:**
+**Books:**
+- Ostrom, *Governing the Commons* — a classic, essential
+- Ostrom, *Understanding Institutional Diversity* — a deeper dive
+
+---
+
+### 7.2 Game Theory and Incentives
+
+**Books:**
+- Osborne, *An Introduction to Game Theory* — free online
+- Nisan et al., *Algorithmic Game Theory* — free online
+
+**Online:**
 - Coursera: Game Theory (Stanford/UBC)
 
 ---
 
-## Порядок изучения
+## Learning Order
 
-### Минимум для старта (3-6 месяцев)
-1. PySDR (pysdr.org) — IQ сигналы, SDR практика
-2. NRAO Essential Radio Astronomy — радиоастрономия
-3. 3Blue1Brown Fourier — преобразование Фурье
-4. Kleppmann DDIA — распределённые системы
-5. Купить RTL-SDR и начать практиковаться
+### Minimum to get started (3-6 months)
+1. PySDR (pysdr.org) — IQ signals, hands-on SDR
+2. NRAO Essential Radio Astronomy — radio astronomy
+3. 3Blue1Brown Fourier — the Fourier transform
+4. Kleppmann DDIA — distributed systems
+5. Buy an RTL-SDR and start practicing
 
-### Средний уровень (6-18 месяцев)
-1. Thompson, Moran & Swenson — интерферометрия
-2. MIT 6.824 — распределённые системы глубже
-3. Proakis DSP — обработка сигналов
-4. Griffiths электромагнетизм
-5. Реализовать простой коррелятор на Python
+### Intermediate level (6-18 months)
+1. Thompson, Moran & Swenson — interferometry
+2. MIT 6.824 — distributed systems, in depth
+3. Proakis DSP — signal processing
+4. Griffiths — electromagnetism
+5. Implement a simple correlator in Python
 
-### Глубокое понимание (18+ месяцев)
-1. Balanis антенны
-2. Sedgewick алгоритмы
-3. Ostrom commons governance
-4. Участие в SARA, публикации
-
----
-
-## Инструменты и языки
-
-**Python** — основной язык для DSP, корреляции, прототипирования
-- NumPy, SciPy — математика
-- Matplotlib — визуализация
-- PySDR — SDR обработка
-- Astropy — астрономические вычисления
-
-**GNU Radio** — платформа для SDR обработки сигналов
-
-**CASA / DiFX** — профессиональные пакеты радиоастрономии
-
-**Rust / Go** — для production реализации протоколов
-
-**Linux** — основная ОС для всех узлов
+### Deep understanding (18+ months)
+1. Balanis — antennas
+2. Sedgewick — algorithms
+3. Ostrom — commons governance
+4. Participate in SARA, publish
 
 ---
 
-*Последнее обновление: май 2026*
+## Tools and Languages
+
+**Python** — the primary language for DSP, correlation, prototyping
+- NumPy, SciPy — math
+- Matplotlib — visualization
+- PySDR — SDR processing
+- Astropy — astronomical computations
+
+**GNU Radio** — a platform for SDR signal processing
+
+**CASA / DiFX** — professional radio-astronomy packages
+
+**Rust / Go** — for production implementations of the protocols
+
+**Linux** — the primary OS for all nodes
+
+---
+
+*Last updated: May 2026*

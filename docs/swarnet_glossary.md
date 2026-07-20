@@ -1,135 +1,135 @@
-# SWARNET — Глоссарий
+# SWARNET — Glossary
 
-*От сигнала до изображения. Версия 02.07.2026*
-
----
-
-## Сигнал и приём
-
-**IQ-сэмплы** — способ записи радиосигнала парой чисел (I и Q) на каждый момент времени. Вместе они образуют комплексное число, которое хранит и амплитуду, и фазу волны.
-
-**Амплитуда** — «размах» колебания. Насколько сильный сигнал.
-
-**Частота (f)** — сколько колебаний в секунду. Герцы. Линия водорода — 1.42 ГГц.
-
-**Фаза (φ)** — в какой точке цикла находится колебание в данный момент. Угол на единичной окружности. Носитель геометрической информации в интерферометрии.
-
-**Длина волны (λ)** — расстояние, которое волна проходит за один цикл. λ = c/f. Для 1.42 ГГц — 21 см.
-
-**Полоса (bandwidth)** — ширина куска спектра, который пишет приёмник. У RTL-SDR ~2 МГц.
-
-**SDR** — Software Defined Radio. Приёмник, где вся обработка сигнала после оцифровки делается программно.
-
-**LNB** — Low-Noise Block. Малошумящий усилитель-конвертер на антенне, первым усиливает слабейший сигнал с неба.
-
-**Шумовая температура** — мера собственного шума приёмника, выраженная в кельвинах. Меньше — лучше.
-
-**SNR** — отношение сигнал/шум. Главная метрика качества приёма.
-
-**RFI** — Radio Frequency Interference. Помехи: WiFi, LTE, микроволновки. Враг №1 городских нод.
+*From signal to image. Version 2026-07-02.*
 
 ---
 
-## Интерферометрия
+## Signal and Reception
 
-**База (baseline)** — вектор между двумя антеннами. Длина базы определяет разрешение.
+**IQ samples** — a way of recording a radio signal as a pair of numbers (I and Q) at each moment in time. Together they form a complex number that carries both the amplitude and the phase of the wave.
 
-**Задержка (τ)** — разница во времени прихода одного фронта волны на две ноды. Зависит от геометрии база↔источник.
+**Amplitude** — the "swing" of an oscillation. How strong the signal is.
 
-**Корреляция** — перемножение сигналов двух нод с усреднением. Вытаскивает из двух шумов их общую часть — сигнал источника — и разность фаз между нодами.
+**Frequency (f)** — the number of oscillations per second. Hertz. The hydrogen line is 1.42 GHz.
 
-**Visibility** — результат корреляции одной пары: одно комплексное число (амплитуда + фаза) на интервал усреднения. Атомарная единица данных SWARNET.
+**Phase (φ)** — where in its cycle an oscillation currently sits. An angle on the unit circle. The carrier of geometric information in interferometry.
 
-**UV-плоскость** — пространство всех возможных проекций баз. Каждая пара нод в каждый момент — точка (u,v). Набор visibility в UV-плоскости = Фурье-образ изображения неба.
+**Wavelength (λ)** — the distance a wave travels in one cycle. λ = c/f. For 1.42 GHz — 21 cm.
 
-**Теорема Ван Циттерта-Цернике** — фундамент: распределение яркости источника и visibility связаны преобразованием Фурье. Поэтому из корреляций можно восстановить картинку.
+**Bandwidth** — the width of the slice of spectrum a receiver records. An RTL-SDR does ~2 MHz.
 
-**Преобразование Фурье** — математический переход между «сигнал во времени» и «состав по частотам» (или «картинка» ↔ «пространственные частоты»). Главный инструмент.
+**SDR** — Software Defined Radio. A receiver where all signal processing after digitization is done in software.
 
-**Пространственные частоты** — «частоты» изображения: низкие = крупные структуры, высокие = мелкие детали. Короткие базы меряют низкие, длинные — высокие.
+**LNB** — Low-Noise Block. A low-noise amplifier/converter on the antenna, the first stage to amplify the faintest signal from the sky.
 
-**Угловое разрешение (θ)** — минимальный угол между деталями, которые телескоп различает. θ = λ/B, где B — база.
+**Noise temperature** — a measure of a receiver's intrinsic noise, expressed in kelvins. Lower is better.
 
-**Чувствительность** — способность увидеть слабый источник. Растёт с площадью антенн и корнем из времени накопления.
+**SNR** — signal-to-noise ratio. The primary metric of reception quality.
 
-**Синтез апертуры / суперсинтез** — построение большой виртуальной апертуры из многих малых антенн; вращение Земли за часы наблюдения превращает каждую базу в дугу в UV-плоскости, уплотняя покрытие бесплатно.
-
-**VLBI** — Very Long Baseline Interferometry. Интерферометрия с независимой записью на каждой станции и корреляцией постфактум.
-
-**Fringe / fringe search** — интерференционная картина; поиск задержки, при которой корреляция максимальна. Так находят неизвестную рассинхронизацию часов.
-
-**Closure phase** — сумма фаз visibility по треугольнику нод: обязана равняться нулю. Ошибки отдельных нод сокращаются по кругу. Основа самоверификации.
-
-**Dirty image** — «грязная» картинка: результат обратного Фурье от неполного UV-покрытия.
-
-**CLEAN** — итеративный алгоритм деконволюции: находим ярчайший пик, вычитаем его вклад, повторяем. Превращает dirty image в честную карту неба.
-
-**Калибровка** — измерение и вычитание инструментальных и атмосферных ошибок по источнику с известными свойствами.
-
-**Интеграция** — накопление сигнала во времени для повышения чувствительности.
-
-**Когерентность** — сохранение предсказуемой фазы во времени. Фазовый шум генераторов разрушает когерентность и ограничивает время полезной интеграции.
+**RFI** — Radio Frequency Interference. Interference: WiFi, LTE, microwave ovens. Enemy #1 of urban nodes.
 
 ---
 
-## Синхронизация
+## Interferometry
 
-**GPSDO** — GPS-Disciplined Oscillator. Кварцевый генератор, постоянно подстраиваемый по GPS. ~100 нс абсолютной точности, стабильная частота.
+**Baseline** — the vector between two antennas. The baseline length determines resolution.
 
-**PPS** — Pulse Per Second. Секундный импульс с GPS-модуля, опорный «тик» для меток времени.
+**Delay (τ)** — the difference in arrival time of the same wavefront at two nodes. Depends on the geometry of the baseline relative to the source.
 
-**Джиттер** — случайное дрожание задержки/меток. Систематическую ошибку можно вычесть, джиттер — только усреднить.
+**Correlation** — multiplying the signals of two nodes and averaging. Pulls the common part — the source signal — out of two noise streams, along with the phase difference between the nodes.
 
-**Фазовый шум** — быстрые случайные уходы фазы генератора. Главный технический риск дешёвых нод.
+**Visibility** — the correlation result for one pair: a single complex number (amplitude + phase) per averaging interval. The atomic unit of SWARNET data.
 
-**UWB** — Ultra-Wideband радио. Наносекундная точность меток времени, дальность до ~300 м.
+**UV-plane** — the space of all possible baseline projections. Every node pair, at every moment, is a point (u,v). The set of visibilities in the UV-plane is the Fourier transform of the sky image.
 
-**LoRa SX1280 ranging** — измерение расстояния/времени между LoRa-модулями с точностью ~нс на километрах.
+**Van Cittert–Zernike theorem** — the foundation: a source's brightness distribution and its visibility are related by a Fourier transform. This is what makes it possible to reconstruct an image from correlations.
+
+**Fourier transform** — the mathematical mapping between "signal over time" and "composition by frequency" (or "image" ↔ "spatial frequencies"). The core tool.
+
+**Spatial frequencies** — the "frequencies" of an image: low = large-scale structure, high = fine detail. Short baselines measure low spatial frequencies, long baselines measure high ones.
+
+**Angular resolution (θ)** — the smallest angle between details a telescope can distinguish. θ = λ/B, where B is the baseline.
+
+**Sensitivity** — the ability to detect a faint source. Grows with antenna area and with the square root of integration time.
+
+**Aperture synthesis / super-synthesis** — building a large virtual aperture from many small antennas; as Earth rotates over the course of an observation, each baseline traces an arc in the UV-plane, densifying coverage for free.
+
+**VLBI** — Very Long Baseline Interferometry. Interferometry with independent recording at each station and correlation after the fact.
+
+**Fringe / fringe search** — the interference pattern; searching for the delay at which correlation is maximized. This is how unknown clock offsets are found.
+
+**Closure phase** — the sum of visibility phases around a triangle of nodes: it must equal zero. Errors from individual nodes cancel out around the loop. The basis of self-verification.
+
+**Dirty image** — the "dirty" picture: the result of an inverse Fourier transform from incomplete UV coverage.
+
+**CLEAN** — an iterative deconvolution algorithm: find the brightest peak, subtract its contribution, repeat. Turns a dirty image into a faithful map of the sky.
+
+**Calibration** — measuring and subtracting instrumental and atmospheric errors using a source with known properties.
+
+**Integration** — accumulating signal over time to improve sensitivity.
+
+**Coherence** — maintaining a predictable phase over time. Oscillator phase noise destroys coherence and limits useful integration time.
 
 ---
 
-## Источники
+## Synchronization
 
-**Линия водорода 21 см (HI)** — излучение нейтрального водорода на 1420 МГц. Картирует структуру Галактики. Цель №1 — доступна с первого дня одной ноде.
+**GPSDO** — GPS-Disciplined Oscillator. A quartz oscillator continuously steered by GPS. ~100ns absolute accuracy, stable frequency.
 
-**Cas A, Cyg A** — Кассиопея А (остаток сверхновой) и Лебедь А (радиогалактика). Ярчайшие радиоисточники неба, стандартные калибраторы.
+**PPS** — Pulse Per Second. A one-second pulse from a GPS module, the reference "tick" for timestamps.
 
-**Пульсар** — вращающаяся нейтронная звезда, радиомаяк с точностью атомных часов.
+**Jitter** — random wander in delay/timestamps. Systematic error can be subtracted out; jitter can only be averaged away.
 
-**Транзиент** — короткоживущее событие: вспышка, всплеск. Требует скорости реакции.
+**Phase noise** — fast random drift in an oscillator's phase. The main technical risk for cheap nodes.
 
-**FRB** — Fast Radio Burst. Миллисекундные радиовсплески из других галактик, природа не ясна.
+**UWB** — Ultra-Wideband radio. Nanosecond-level timestamp accuracy, range up to ~300m.
 
-**CME** — корональный выброс массы Солнца. Космическая погода: угроза спутникам и энергосетям.
-
-**Квазар** — сверхъяркое ядро далёкой галактики. Точечный и стабильный — идеальный фазовый калибратор VLBI.
+**LoRa SX1280 ranging** — measuring distance/time between LoRa modules with ~ns accuracy over kilometers.
 
 ---
 
-## Архитектура SWARNET
+## Sources
 
-**Antenna / Compute / Hybrid Node** — типы нод: собирает сигнал / считает корреляции / и то и другое.
+**21cm hydrogen line (HI)** — emission from neutral hydrogen at 1420 MHz. Maps the structure of the Galaxy. Target #1 — accessible from day one with a single node.
 
-**Рой (слой 1)** — физическая инфраструктура автономных нод. Ёмкость без предназначения.
+**Cas A, Cyg A** — Cassiopeia A (a supernova remnant) and Cygnus A (a radio galaxy). The brightest radio sources in the sky, standard calibrators.
 
-**Виртуальный телескоп (слой 2)** — не железо, а запрос: подмножество нод + интервал + цель. Конденсируется, работает, испаряется.
+**Pulsar** — a spinning neutron star, a radio beacon with the precision of an atomic clock.
 
-**SwarSense** — протокол КТО: обнаружение нод, профили, оценка качества сетью (не самодекларация).
+**Transient** — a short-lived event: a flare, a burst. Requires fast reaction.
 
-**SwarMesh** — протокол КОГДА: трёхуровневая синхронизация времени (GPS + UWB + LoRa).
+**FRB** — Fast Radio Burst. Millisecond radio bursts from other galaxies, of unclear origin.
 
-**SwarDrift** — протокол ГДЕ: content-addressable хранилище visibility с подписями и дедупликацией.
+**CME** — Coronal Mass Ejection from the Sun. Space weather: a threat to satellites and power grids.
 
-**SwarGravity** — протокол ЧТО: выбор целей через поле притяжения. Вес = масса, телескопы конденсируются вокруг аттракторов.
+**Quasar** — the extremely bright core of a distant galaxy. Point-like and stable — an ideal VLBI phase calibrator.
 
-**Content-addressable storage** — хранилище, где адрес данных = их хеш (как Git/IPFS). Дедупликация и неизменяемость бесплатно.
+---
 
-**Вес ноды / вес участника** — физическое качество железа в месте / научная репутация человека. Сила аттрактора = произведение.
+## SWARNET Architecture
 
-**Ретроспективный вес** — прирост веса за цели, давшие научный результат. Награда за чутьё.
+**Antenna / Compute / Hybrid Node** — node types: collects signal / computes correlations / does both.
 
-**Commitment / staking** — запирание веса на цели на срок. Защита медленной науки от тирании транзиентов.
+**Swarm (layer 1)** — the physical infrastructure of autonomous nodes. Capacity without purpose.
 
-**Эмерджентность** — возникновение свойств системы (апертура, полоса, надёжность), которых нет ни у одного элемента.
+**Virtual telescope (layer 2)** — not hardware, but a request: a subset of nodes + an interval + a target. Condenses, runs, evaporates.
 
-**Swarmer** — участник сети.
+**SwarSense** — the WHO protocol: node discovery, profiles, network-assessed quality (not self-declared).
+
+**SwarMesh** — the WHEN protocol: three-tier time synchronization (GPS + UWB + LoRa).
+
+**SwarDrift** — the WHERE protocol: content-addressable storage of visibility with signatures and deduplication.
+
+**SwarGravity** — the WHAT protocol: target selection through an attraction field. Weight = mass, telescopes condense around attractors.
+
+**Content-addressable storage** — storage where a data's address is its hash (as in Git/IPFS). Deduplication and immutability, for free.
+
+**Node weight / participant weight** — the physical quality of hardware at a location / a person's scientific reputation. Attractor strength = their product.
+
+**Retrospective weight** — a weight gain awarded for targets that produced a scientific result. A reward for good judgment.
+
+**Commitment / staking** — locking weight onto a target for a fixed period. Protects slow science from the tyranny of transients.
+
+**Emergence** — system properties (aperture, bandwidth, reliability) arising that no single element possesses.
+
+**Swarmer** — a network participant.

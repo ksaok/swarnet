@@ -1,94 +1,94 @@
-# SwarGravity v2 + Оркестрация без оркестратора
+# SwarGravity v2 + Orchestration Without an Orchestrator
 
-*Обновление от 02.07.2026 — заменяет swargravity_protocol.md*
+*Update from 2026-07-02 — supersedes swargravity_protocol.md*
 
 ---
 
-## SwarGravity — протокол притяжения
+## SwarGravity — Attraction Protocol
 
-### Ключевая идея: вес — это масса, а не бюллетень
+### Core Idea: Weight Is Mass, Not a Ballot
 
-В голосовании вес — дискретный акт: проголосовал, посчитали, исполнили. В SwarGravity вес — непрерывное физическое свойство. Влияние работает постоянно и пассивно, через силу поля.
+In voting, weight is a discrete act: you vote, votes get counted, the decision is executed. In SwarGravity, weight is a continuous physical property. Influence works continuously and passively, through field strength.
 
-### Два веса
+### Two Kinds of Weight
 
-**Вес ноды** — физическое качество: сигнал (SNR по калибровочным источникам), аптайм, география, спектральное покрытие, история closure phase проверок. Привязан к железу в конкретном месте. При смене владельца может частично сохраняться — железо то же, история корреляций реальная.
+**Node weight** — physical quality: signal (SNR against calibration sources), uptime, geography, spectral coverage, closure-phase verification history. Tied to the hardware at a specific location. On a change of ownership, it can partially carry over — the hardware is the same, and the correlation history is real.
 
-**Вес участника** — научное чутьё: предложенные цели, ретроспективный вес от результатов, вклад в код и протоколы. Живёт на человеке, не передаётся и не продаётся.
+**Participant weight** — scientific judgment: proposed targets, retrospective weight from results, contributions to code and protocols. Lives with the person, and can't be transferred or sold.
 
-### Сила аттрактора
+### Attractor Strength
 
 ```
-Сила поля цели = Σ (вес участника × суммарный вес нод, направленных им на цель)
+Field strength of a target = Σ (participant weight × total node weight they direct at the target)
 ```
 
-Следствие — естественное разделение труда:
-- Учёный без нод но с историей точных предложений — сильный источник поля
-- Владелец идеальной ноды в радиотишине без научных амбиций — мощный проводник чужих полей
+A consequence — a natural division of labor:
+- A scientist with no nodes but a track record of accurate proposals is a strong source of field
+- The owner of a perfect node in a radio-quiet zone with no scientific ambitions is a powerful conduit for other people's fields
 
-### Механика конденсации
+### Condensation Mechanics
 
-- Участники излучают намерения (цели), взвешенные своим весом
-- Ноды дрейфуют к сильнейшим аттракторам в своей окрестности
-- Цель, набравшая критическую массу — конденсирует телескоп
-- Поле ослабло — телескоп испаряется, ноды дрейфуют дальше
+- Participants emit intentions (targets), weighted by their own weight
+- Nodes drift toward the strongest attractors in their vicinity
+- A target that accumulates critical mass condenses a telescope
+- Once the field weakens, the telescope evaporates and the nodes drift elsewhere
 
-Решения не принимаются — они конденсируются.
+Decisions aren't made — they condense.
 
-### Риск rich-get-richer
+### Rich-Get-Richer Risk
 
-Демпферы: затухание веса, сублинейный рост массы от результата. Требует моделирования на mock-симуляции до реализации.
+Dampers: weight decay, sublinear mass growth from results. Requires modeling in a mock simulation before implementation.
 
-### Гибридный режим
+### Hybrid Mode
 
-- **Заявочный** — резерв ресурсов под гарантированные наблюдения (академические партнёры, планируемая наука)
-- **Гравитационный** — остальная сеть: мгновенная реакция на транзиенты, агрегация распределённого интереса
-
----
-
-## Оркестрация без оркестратора
-
-Отдельный исполнительный протокол (SwarFlow) НЕ НУЖЕН. Оркестрация — эмерджентное свойство из SwarGravity + локальных правил нод.
-
-### Что определяется глобально (через SwarGravity)
-
-Только ЦЕЛЬ. Аттрактор задаёт точку на небе.
-
-### Что каждая нода делает автономно
-
-**Направление** — вычисляется из цели: цель + эфемериды + собственные координаты = азимут/элевация в каждый момент. Никто не командует — нода знает цель и считает сама. Важно: направление НЕ может быть локальным консенсусом соседей — все ноды телескопа должны смотреть в одну точку, иначе апертура разваливается.
-
-**Частота** — роевое правило: слушай соседей через LoRa, занимай недопокрытые участки спектра. Локальное избегание дублирования даёт глобально равномерное покрытие.
-
-**Роль** (antenna/compute для hybrid) — роевое правило: вокруг много антенн и мало вычислителей — переключайся на корреляцию.
-
-**Корреляционные пары** — договариваются напрямую с соседями, closure-треугольники строятся локально.
-
-### Что остаётся сверху
-
-Только сборка финального изображения из visibility — но это потребитель данных из SwarDrift, а не управление сетью.
+- **Request mode** — a reserve of resources for guaranteed observations (academic partners, planned science)
+- **Gravitational mode** — the rest of the network: instant reaction to transients, aggregation of distributed interest
 
 ---
 
-## Итоговый стек протоколов
+## Orchestration Without an Orchestrator
 
-| Протокол | Отвечает за |
+A separate execution protocol (SwarFlow) is NOT NEEDED. Orchestration is an emergent property of SwarGravity + local node rules.
+
+### What's Determined Globally (via SwarGravity)
+
+Only the TARGET. The attractor sets a point on the sky.
+
+### What Every Node Does Autonomously
+
+**Pointing** — computed from the target: target + ephemerides + own coordinates = azimuth/elevation at every moment. No one commands it — the node knows the target and computes it itself. Important: pointing can NOT be a local consensus among neighbors — all nodes in the telescope must look at the same point, or the aperture falls apart.
+
+**Frequency** — a swarm rule: listen to neighbors over LoRa, occupy uncovered parts of the spectrum. Local duplication avoidance yields globally uniform coverage.
+
+**Role** (antenna/compute, for hybrids) — a swarm rule: lots of antennas and few compute nodes nearby — switch to correlation.
+
+**Correlation pairs** — negotiated directly with neighbors; closure triangles are formed locally.
+
+### What Stays Central
+
+Only assembling the final image from visibility — but that's a consumer of data from SwarDrift, not network management.
+
+---
+
+## Final Protocol Stack
+
+| Protocol | Responsible for |
 |---|---|
-| SwarSense | КТО — обнаружение нод, профили, оценка качества |
-| SwarMesh | КОГДА — синхронизация времени |
-| SwarDrift | ГДЕ — хранение и передача visibility |
-| SwarGravity | ЧТО — выбор целей наблюдения |
-| — | КАК — эмерджентно из SwarGravity + локальные правила |
+| SwarSense | WHO — node discovery, profiles, quality assessment |
+| SwarMesh | WHEN — time synchronization |
+| SwarDrift | WHERE — visibility storage and transfer |
+| SwarGravity | WHAT — selecting observation targets |
+| — | HOW — emergent from SwarGravity + local rules |
 
 ---
 
-## Открытые пробелы (backlog)
+## Open Gaps (Backlog)
 
-1. **Идентичность и ключи** — связь участник↔ноды, компрометация, восстановление. Фундамент под SwarSense.
-2. **Калибровка как процесс** — постоянный системный "телескоп" с гарантированным приоритетом на Cas A / Cyg A.
-3. **Обновление софта** — подписанные релизы, поэтапная раскатка, откат. Supply chain attack = захват сети в обход весовой защиты.
-4. **Внешние триггеры** — вход GCN/VOEvent алертов как временных мощных аттракторов в SwarGravity; выход своих детекций наружу.
-5. **Экспорт данных** — FITS/UVFITS для CASA, публичный API. Без этого "открытые данные" — декларация.
-6. **Onboarding** — путь новичка: покупка → настройка → привязка → испытательный срок → полноправная нода. UX определяет удержание.
+1. **Identity and keys** — the participant↔node link, compromise, recovery. Foundation for SwarSense.
+2. **Calibration as a process** — a permanent standing "telescope" with guaranteed priority on Cas A / Cyg A.
+3. **Software updates** — signed releases, staged rollout, rollback. A supply-chain attack would be a network takeover that bypasses the weight-based defenses.
+4. **External triggers** — ingesting GCN/VOEvent alerts as temporary powerful attractors in SwarGravity; exporting SWARNET's own detections outward.
+5. **Data export** — FITS/UVFITS for CASA, a public API. Without this, "open data" is just a slogan.
+6. **Onboarding** — the newcomer path: purchase → setup → linking → probation period → full node status. UX determines retention.
 
-Для MVP приоритетно: идентичность, калибровка. Реализация стартует монолитом с чёткими внутренними границами — распил на протоколы позже.
+Priority for the MVP: identity, calibration. Implementation starts as a monolith with clear internal boundaries — splitting into separate protocols comes later.

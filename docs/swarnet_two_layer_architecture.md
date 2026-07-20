@@ -1,54 +1,54 @@
-# SWARNET — Двухслойная архитектура (дополнение к манифесту)
+# SWARNET — Two-Layer Architecture (Manifesto Addendum)
 
-*Дополнение от 02.07.2026 — заменяет и уточняет разделы "Архитектура" и "Виртуальный телескоп" основного манифеста*
+*Addendum from 2026-07-02 — supersedes and refines the "Architecture" and "Virtual Telescope" sections of the main manifesto*
 
 ---
 
-## Два слоя
+## Two Layers
 
-### Слой 1 — Рой (физический)
+### Layer 1 — Swarm (Physical)
 
-Ноды. Автономные, простые, надёжные. Собирают IQ данные, ставят GPS-метки времени, хранят локальный буфер, отдают данные по запросу. Нода не знает что она наблюдает и зачем.
+Nodes. Autonomous, simple, reliable. Collect IQ data, timestamp with GPS, keep a local buffer, hand over data on request. A node doesn't know what it's observing or why.
 
-Это чистая инфраструктура — как дороги или электросеть. Ёмкость без предназначения.
+This is pure infrastructure — like roads or the power grid. Capacity without purpose.
 
-### Слой 2 — Виртуальные телескопы (логический)
+### Layer 2 — Virtual Telescopes (Logical)
 
-Телескоп — это не железо. Это **запрос к рою**:
+A telescope isn't hardware. It's **a request to the swarm**:
 
 ```
-телескоп = {ноды: [...], интервал: [t1, t2], цель, параметры корреляции}
+telescope = {nodes: [...], interval: [t1, t2], target, correlation parameters}
 ```
 
-- Создаётся мгновенно, живёт пока нужен, исчезает без следа
-- Десятки телескопов работают одновременно на одних и тех же нодах
-- Одни и те же сырые данные → разные инструменты, ретроспективно
+- Created instantly, lives as long as needed, disappears without a trace
+- Dozens of telescopes run at once on the same nodes
+- The same raw data → different instruments, retrospectively
 
-Это виртуализация: рой = bare metal, телескопы = инстансы.
-
----
-
-## Автобалансировка: разрешение vs ресурсы
-
-У каждого виртуального телескопа есть трейдоф:
-
-- Больше баз → выше разрешение и чувствительность → больше вычислений и трафика
-- Меньше баз → быстрый дешёвый результат → грубая картинка
-
-**Планировщик решает задачу оптимизации:** достичь целевого разрешения минимальным набором баз.
-
-Механизм:
-1. Знает целевое разрешение наблюдения
-2. Знает текущее UV-покрытие и доступность нод (кто свободен, кто занят другими телескопами)
-3. Жадно выбирает базы с максимальным вкладом в UV-покрытие на единицу вычислительной стоимости
-4. Динамически пересчитывает при выпадении или добавлении нод
-
-Не все базы одинаково полезны — ценны те что заполняют дыры в UV-плоскости, а не дублируют существующее покрытие. Это классическая задача о покрытии с бюджетом (budgeted coverage) — NP-трудная в общем виде, но жадные эвристики дают близкие к оптимальным решения.
+This is virtualization: the swarm is bare metal, telescopes are instances.
 
 ---
 
-## Следствие для эволюционной модели
+## Auto-Balancing: Resolution vs. Resources
 
-Ресурсная конкуренция роёв получает конкретный механизм: рои конкурируют за ноды через планировщик. Fitness наблюдательной программы выражается в приоритете при распределении ресурсов.
+Every virtual telescope faces a tradeoff:
 
-Эволюция перестаёт быть метафорой — это буквально алгоритм планирования.
+- More baselines → higher resolution and sensitivity → more computation and traffic
+- Fewer baselines → a fast, cheap result → a coarse image
+
+**The scheduler solves an optimization problem:** hit the target resolution with the smallest possible set of baselines.
+
+Mechanism:
+1. Knows the observation's target resolution
+2. Knows current UV coverage and node availability (who's free, who's busy with other telescopes)
+3. Greedily picks the baselines with the highest contribution to UV coverage per unit of compute cost
+4. Recomputes dynamically when nodes drop out or join
+
+Not all baselines are equally useful — the valuable ones fill gaps in the UV-plane rather than duplicate existing coverage. This is a classic budgeted-coverage problem — NP-hard in general, but greedy heuristics get close to optimal.
+
+---
+
+## Consequence for the Evolutionary Model
+
+Resource competition among swarms gets a concrete mechanism: swarms compete for nodes through the scheduler. The fitness of an observing program is expressed as priority in resource allocation.
+
+Evolution stops being a metaphor — it's literally a scheduling algorithm.
